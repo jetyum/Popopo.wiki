@@ -89,7 +89,7 @@ n.info("info", "Welcome to Server!!");
 ```
 サーバー全体にブロードキャストする例を示します. 
 ``` java
-Notice n = Notice.newFrom(formatter);
+Notice n = Notice.create(formatter);
 
 n.info("info", "Hello!! Everyone!!");
 ```
