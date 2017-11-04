@@ -1,7 +1,8 @@
 ## Command
-コマンドの定義は`Command`をimplementsしたクラス内で行います. 例を示します. 
+コマンドの定義はアノテーション`Command`を付与したクラス内で行います. 例を示します. 
 ``` java
-public class SampleCommand implements Command {
+@Command(name = "sample")
+public class SampleCommand {
     @SubCommand(name = "add")
     public void onAddCommand(Notice n, Player p) {
         // do something
@@ -34,7 +35,7 @@ public class SampleCommand implements Command {
 ``` java
 CmdManager m = new CmdManager(plugin, formatter);
 
-m.register("sample", new SampleCommand());
+m.register(new SampleCommand());
 ```
 
 ## Config
