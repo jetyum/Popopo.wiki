@@ -39,7 +39,7 @@ CmdManager m = new CmdManager(plugin, formatter);
 m.register(new SampleCommand());
 ```
 
-## Config
+## IO & Injection
 操作を行う対象のフィールドに`@Inject`を付与します. 引数は設定項目のキーになります. `@Name`を付与されたフィールドは`Injector`によってインスタンスが生成される場合に自動で名前が注入されます. 使用例を以下に示します. 
 ``` java
 public class Sample {
