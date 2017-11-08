@@ -1,4 +1,4 @@
-# API
+# API (v1.1.0)
 ## Command
 コマンドの定義はアノテーション`Command`を付与したクラス内で行います. 例を示します. 
 ``` java
@@ -40,13 +40,16 @@ m.register(new SampleCommand());
 ```
 
 ## Config
-操作を行う対象のフィールドに`@Property`を付与します. 引数は設定項目のキーになります. 使用例を以下に示します. 
+操作を行う対象のフィールドに`@Inject`を付与します. 引数は設定項目のキーになります. `@Name`を付与されたフィールドは`Injector`によってインスタンスが生成される場合に自動で名前が注入されます. 使用例を以下に示します. 
 ``` java
 public class Sample {
-    @Property(key = "num")
+    @Name
+    private String name;
+
+    @Inject(key = "num")
     private int num = 10;
 
-    @Property(key = "text")
+    @Inject(key = "text")
     private String text = "hello!";
 }
 ```
@@ -57,27 +60,18 @@ sample:
   num: 10
   text: hello!
 ```
-Yamlファイルから設定を行う場合には`YamlConfig`を, 設定ファイルを圧縮してしまっておく場合には`GzipConfig`を使用します. 例を示します. 
+Yamlファイルから設定を行う場合には`Config`を, 設定ファイルを圧縮してしまっておいてjarファイル外から使用する場合には`Data`, jarファイル内から使用する場合には`Resource`を使用します. 例を示します. 
 ``` java
 Sample sample = new Sample();
-YamlConfig yml = YamlConfig();
-Serializer<Sample> serializer = new Serializer<>(yml);
+Config c = new Config(plugin, path);
 
-// serialize
-serializer.read(input, sample);
+// load
+c.load();
+Injector.inject(c, sample);
 
-// deserialize
-serializer.write(file, sample);
-```
-`ConfigIO`を使えばより簡単に記述できます. 
-```java
-ConfigIO io = new ConfigIO();
-
-// read
-Sample sample = io.read(path, new Sample());
-
-// write
-io.write(path, sample);
+// save
+Injector.inject(sample, c);
+c.save();
 ```
 
 ## Message
