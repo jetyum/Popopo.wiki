@@ -73,6 +73,8 @@ Injector.inject(c, sample);
 Injector.inject(sample, c);
 c.save();
 ```
+> **Note**
+> `Tree`の仕様で一つ特徴的なのがキーとして常に空文字を持っている扱いになっている点である. このため, `get`メソッドにてキーに空文字を指定すると`Tree`の保持しているデータを取得できる. ただし, setは許可されない. 
 
 ## Message
 プレイヤーにメッセージを送る例を示します. 
