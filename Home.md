@@ -40,7 +40,24 @@ m.register(new SampleCommand());
 ```
 
 ## IO & Injection
-操作を行う対象のフィールドに`@Inject`を付与します. 引数は設定項目のキーになります. `@Name`を付与されたフィールドは`Injector`によってインスタンスが生成される場合に自動で名前が注入されます. 使用例を以下に示します. 
+### Tree types
+**Data**  
+圧縮済みファイルを外部から読み込む場合に用いる．Javaの`Serialize`を用いている．
+
+**Resource**  
+Jarファイル中の圧縮済みファイルを読み込む場合に用いる．Javaの`Serialize`を用いている．
+
+**Config**  
+Yamlファイルから設定を行う場合にこれを使用する．ファイルが唯一編集可能であるが変数情報しか保持しない．
+
+||Data|Resource|Config|
+|:-:|:-:|:-:|:-:|
+|Read|O|O|O|
+|Write|O|X|O|
+
+### How to inject
+
+操作を行う対象のフィールドに`@Inject`を付与する. 引数は設定項目のキーになる. `@Name`を付与されたフィールドは`Injector`によってインスタンスが生成される場合(`Map<String, Sample>`に対して注入を行った場合)に自動で名前が注入される. 使用例を以下に示す. 
 ``` java
 public class Sample {
     @Name
@@ -53,14 +70,7 @@ public class Sample {
     private String text = "hello!";
 }
 ```
-上の例にはありませんが, 列挙型を指定した場合は文字列に変換されて保存されます. 読み込み時に再び列挙型に変換されますが大文字小文字は区別されません. 他にも`Map`や`List`なども使用できます. 入れ子にすることも可能です. 
-
-``` yml
-sample:
-  num: 10
-  text: hello!
-```
-Yamlファイルから設定を行う場合には`Config`を, 設定ファイルを圧縮してしまっておいてjarファイル外から使用する場合には`Data`, jarファイル内から使用する場合には`Resource`を使用します. 例を示します. 
+上の例にはないが, 列挙型を指定した場合は文字列に変換されて保存される. 読み込み時に再び列挙型に変換されるが，大文字小文字は区別されない. 他にも`Map`や`List`なども使用できる. 入れ子にすることも可能である. `Injector`の使用例を示す. 
 ``` java
 Sample sample = new Sample();
 Config c = new Config(plugin, path);
