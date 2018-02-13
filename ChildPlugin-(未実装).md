@@ -8,7 +8,7 @@ Main内でそれらを用意して代入．をHandlerにHandleさせて開始さ
 この機能を前提に設計されていない部分は非効率．(system/selection/console/domain/input/portal/...)
 実装がListener側に偏ってしまう可能性．
   
-`@Enjoy`(享受)を設定すると標準で提供される機能ならば自動で代入．何を供給するかはMain.javaで決定？
+`@Enjoy`(享受)を設定すると標準で提供される機能ならば自動で代入．何を供給するかはMain.javaで決定？ChildPluginManagerが管理してload/enable/disableを行う．
 ``` java
 class Sample extends ChildPlugin {
   @Enjoy
