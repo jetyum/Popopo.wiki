@@ -10,8 +10,11 @@ Main内でそれらを用意して代入．をHandlerにHandleさせて開始さ
   
 `@Enjoy`(享受)を設定すると標準で提供される機能ならば自動で代入．何を供給するかはMain.javaで決定？ChildPluginManagerが管理してload/enable/disableを行う．PluginやSchedulerなども投入できるのでは？
 ``` java
-class Sample extends ChildPlugin {
+class Sample implements ChildPlugin {
   @Enjoy
   private Formatter formatter;
 }
 ```
+* Configの注入対象も`Container`などの修飾を必要とするようにして均衡を図る必要がある．
+* 普通に初期化する場合と比べた時のメリットは？
+* Commandの初期化しか必要でない場合や既にある程度完成している実装はどうする？
